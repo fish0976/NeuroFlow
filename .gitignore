@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+*.log
+.venv/
+.pytest_cache/
+.mypy_cache/
+.coverage
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+
+# Downloaded EEG and local runtime state
+data/*
+!data/.gitkeep
+
+# Keep compact JSON summaries, ignore binary weights
+models/*
+!models/*.json
+outputs/*
+!outputs/multi_subject_benchmark.json
+!outputs/real_csp_subject_1.json
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+Desktop.ini

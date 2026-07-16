@@ -1,0 +1,89 @@
+{
+  "dataset": "PhysioNet EEG Motor Movement/Imagery",
+  "subjects": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "protocol": "Runs 4+8 train, Run 12 test, 8-30 Hz",
+  "results": [
+    {
+      "subject": 1,
+      "train_trials": 30,
+      "test_trials": 15,
+      "csp_accuracy": 0.6,
+      "csp_f1": 0.55,
+      "eegnet_accuracy": 0.5333,
+      "eegnet_f1": 0.3478,
+      "eegnet_epochs": 7
+    },
+    {
+      "subject": 2,
+      "train_trials": 30,
+      "test_trials": 15,
+      "csp_accuracy": 0.7333,
+      "csp_f1": 0.7,
+      "eegnet_accuracy": 0.4667,
+      "eegnet_f1": 0.3182,
+      "eegnet_epochs": 7
+    },
+    {
+      "subject": 3,
+      "train_trials": 30,
+      "test_trials": 15,
+      "csp_accuracy": 0.4667,
+      "csp_f1": 0.3182,
+      "eegnet_accuracy": 0.5333,
+      "eegnet_f1": 0.5333,
+      "eegnet_epochs": 35
+    },
+    {
+      "subject": 4,
+      "train_trials": 30,
+      "test_trials": 15,
+      "csp_accuracy": 0.6,
+      "csp_f1": 0.5982,
+      "eegnet_accuracy": 0.4667,
+      "eegnet_f1": 0.3182,
+      "eegnet_epochs": 9
+    },
+    {
+      "subject": 5,
+      "train_trials": 30,
+      "test_trials": 15,
+      "csp_accuracy": 0.6,
+      "csp_f1": 0.5982,
+      "eegnet_accuracy": 0.5333,
+      "eegnet_f1": 0.3478,
+      "eegnet_epochs": 11
+    }
+  ],
+  "summary": {
+    "csp_accuracy": {
+      "mean": 0.6,
+      "std": 0.0843,
+      "min": 0.4667,
+      "max": 0.7333
+    },
+    "csp_f1": {
+      "mean": 0.5529,
+      "std": 0.1271,
+      "min": 0.3182,
+      "max": 0.7
+    },
+    "eegnet_accuracy": {
+      "mean": 0.5067,
+      "std": 0.0326,
+      "min": 0.4667,
+      "max": 0.5333
+    },
+    "eegnet_f1": {
+      "mean": 0.3731,
+      "std": 0.0812,
+      "min": 0.3182,
+      "max": 0.5333
+    }
+  }
+}

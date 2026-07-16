@@ -1,0 +1,9 @@
+.venv/
+data/
+models/
+outputs/*
+!outputs/multi_subject_benchmark.json
+__pycache__/
+*.pyc
+.git/
+.vscode/

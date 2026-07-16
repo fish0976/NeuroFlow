@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="NeuroFlow 脑电学习与实时分析平台第一阶段"
+    />
+    <title>NeuroFlow · EEG Learning Lab</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="NeuroFlow 首页">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>NeuroFlow</span>
+      </a>
+      <div class="status"><span class="status-dot"></span>Milestone 01 · NumPy</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">EEG LEARNING LAB</p>
+          <h1>先看懂数据，<br />再训练大脑。</h1>
+          <p class="hero-copy">
+            第一阶段使用模拟运动想象信号，掌握 EEG 的试次、通道、时间点和采样率。
+          </p>
+        </div>
+        <div class="shape-card" aria-label="当前 EEG 数据维度">
+          <span>DATA SHAPE</span>
+          <strong id="shape-value">— × — × —</strong>
+          <p>trials × channels × time points</p>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="波形控制">
+        <label>
+          选择试次
+          <select id="trial-select" aria-label="选择试次"></select>
+        </label>
+        <button id="reload-button" type="button">重新生成视图</button>
+        <p id="request-status" role="status">正在连接后端…</p>
+      </section>
+
+      <section class="signal-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">SIGNAL PREVIEW</p>
+            <h2>多通道脑电波形</h2>
+          </div>
+          <div class="legend" id="legend" aria-label="通道图例"></div>
+        </div>
+        <div class="chart-shell">
+          <canvas id="eeg-chart" aria-label="C3、Cz、C4 多通道模拟脑电波形"></canvas>
+        </div>
+      </section>
+
+      <section class="metrics" id="metrics" aria-label="数据摘要"></section>
+
+      <section class="learning-card">
+        <div>
+          <p class="eyebrow">TODAY'S CONCEPT</p>
+          <h2>一个维度，就是一种观察方向。</h2>
+        </div>
+        <dl>
+          <div><dt>axis = 0</dt><dd>跨试次观察</dd></div>
+          <div><dt>axis = 1</dt><dd>跨通道观察</dd></div>
+          <div><dt>axis = 2</dt><dd>沿时间观察</dd></div>
+        </dl>
+      </section>
+    </main>
+
+    <footer>Research & education prototype · Not for medical diagnosis</footer>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
+

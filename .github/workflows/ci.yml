@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PYTHONPATH: backend
+      _MNE_FAKE_HOME_DIR: ${{ github.workspace }}/data/mne-config
+      MPLCONFIGDIR: ${{ github.workspace }}/data/matplotlib-config
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Prepare runtime directories
+        run: mkdir -p data/mne-config data/matplotlib-config
+
+      - name: Generate test EEGNet checkpoint
+        run: python scripts/train_eegnet.py
+
+      - name: Run test suite
+        run: python -m unittest discover -s tests -v

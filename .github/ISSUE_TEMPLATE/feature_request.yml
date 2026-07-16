@@ -1,0 +1,36 @@
+name: Feature request
+description: 提议信号、模型、系统或硬件能力
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 要解决的问题
+      description: 请先描述问题，而不是只给出解决方案。
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 所属方向
+      options:
+        - EEG 数据与质量控制
+        - 信号处理与模型
+        - 后端与实时系统
+        - 前端可视化
+        - 硬件适配
+        - 文档与可复现性
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案与验收标准
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 数据、论文或实验依据
+      description: 如果涉及算法或医学结论，请提供可核查依据。
