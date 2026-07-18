@@ -26,3 +26,7 @@ outputs/*
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Vue build artifacts
+frontend-vue/node_modules/
+frontend-vue/dist/
