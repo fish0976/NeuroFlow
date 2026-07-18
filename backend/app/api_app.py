@@ -10,6 +10,7 @@ from pathlib import Path
 from time import perf_counter
 
 ROOT = Path(__file__).resolve().parents[2]
+VUE_DIST = ROOT / "frontend-vue" / "dist"
 CONFIG_HOME = ROOT / "data" / "mne-config"
 MPL_HOME = ROOT / "data" / "matplotlib-config"
 CONFIG_HOME.mkdir(parents=True, exist_ok=True)
@@ -30,6 +31,8 @@ from app.real_data import load_cross_run_split  # noqa: E402
 
 app = FastAPI(title="NeuroFlow API", version="3.0.0")
 app.mount("/static", StaticFiles(directory=ROOT / "frontend"), name="static")
+if (VUE_DIST / "assets").exists():
+    app.mount("/assets", StaticFiles(directory=VUE_DIST / "assets"), name="vue-assets")
 
 
 @lru_cache(maxsize=1)
@@ -55,6 +58,9 @@ def streaming_context() -> dict[str, object]:
 
 @app.get("/")
 def home() -> FileResponse:
+    vue_index = VUE_DIST / "index.html"
+    if vue_index.exists():
+        return FileResponse(vue_index)
     return FileResponse(ROOT / "frontend" / "stream.html")
 
 
