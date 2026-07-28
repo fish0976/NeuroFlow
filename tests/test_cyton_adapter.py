@@ -17,6 +17,10 @@ class CytonAdapterTests(unittest.TestCase):
         self.assertEqual(len(source.channel_names), 8)
 
 
+    def test_cyton_transport_is_explicit(self) -> None:
+        source = create_source("openbci_cyton")
+        self.assertEqual(source.connection, "BrainFlow / serial")
+
 if __name__ == "__main__":
     unittest.main()
 
