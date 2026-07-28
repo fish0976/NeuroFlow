@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from app.eeg_sources import create_source, list_sources
 
@@ -16,6 +17,15 @@ class CytonAdapterTests(unittest.TestCase):
         self.assertEqual(source.device_id, "OPENBCI-CYTON")
         self.assertEqual(len(source.channel_names), 8)
 
+    def test_cyton_uses_configured_channel_names(self) -> None:
+        configured_names = ["C3", "Cz", "C4", "P3", "P4", "O1", "O2", "Fz"]
+        with patch.dict(
+            "os.environ",
+            {"NEUROFLOW_CYTON_CHANNELS": ",".join(configured_names)},
+        ):
+            source = create_source("openbci_cyton")
+
+        self.assertEqual(source.channel_names, configured_names)
 
     def test_cyton_transport_is_explicit(self) -> None:
         source = create_source("openbci_cyton")
@@ -23,4 +33,3 @@ class CytonAdapterTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
